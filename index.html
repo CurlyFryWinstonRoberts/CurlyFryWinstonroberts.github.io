@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+
+    <div id="boost">
+        <div class="speedometer">
+            <div class="arc"></div>
+            <div class="mask"></div>
+        </div>
+    </div>
+
+    <div class="slide-container">
+        <input type="range" min="1" max="100" value="50" class="slider" id="myRange">
+    </div>
+
+    <div class="slide-container ">
+        <input type="range" min="1" max="100" value="50" class="slider hover" id="myRange">
+    </div>
+
+    <div id="reticle">
+    </div>
+
+    <div id="minimap">
+    </div>
+    <script>
+        document.addEventListener("keydown", (event) => {
+            if (event.repeat) return; // Ignore auto-repeat when holding a key
+
+            if (event.key.toLowerCase() === "q") {
+                window.location.href = "/pause.html";
+            }
+
+
+            if (event.key.toLowerCase() === "w") {
+                const rct = document.getElementById('reticle');
+                rct.hidden = !rct.hidden;
+            }
+        });
+    </script>
+</body>
+
+</html>

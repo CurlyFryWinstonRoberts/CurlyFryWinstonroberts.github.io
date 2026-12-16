@@ -1,0 +1,151 @@
+   @font-face {
+       font-family: "Karmatic-Arcade";
+       src: url("fonts/ka1.ttf") format("truetype");
+       font-weight: normal;
+       font-style: normal;
+       font-display: swap;
+   }
+
+   .speedometer {
+       --size: 200px;
+       --thickness: 30px;
+       --bg-color: #1e293b;
+
+
+       position: relative;
+       width: var(--size);
+       height: calc(var(--size) / 2);
+       overflow: hidden;
+   }
+
+   /* Colored semi-circle gradient */
+   .arc {
+       position: absolute;
+       inset: 0;
+       height: var(--size);
+       border-radius: 50%;
+       border: 2px solid black;
+       background: conic-gradient(from -90deg,
+               yellow 0deg 120deg,
+               black 120deg 360deg);
+   }
+
+   /* Inner cutout to turn the circle into a gauge ring */
+   .mask {
+       position: absolute;
+       top: var(--thickness);
+       left: var(--thickness);
+       width: calc(var(--size) - (var(--thickness) * 2));
+       height: calc(var(--size) - (var(--thickness) * 2));
+       background: var(--bg-color);
+       border: 5px solid black;
+       border-radius: 50%;
+   }
+
+   body {
+       margin: 100px;
+       background: #372f40;
+   }
+
+   #boost {
+       position: absolute;
+       bottom: 5%;
+       right: 5%;
+   }
+
+   button {
+       width: 20%;
+       margin-left: 40%;
+       background: #81efba;
+       border-radius: 5px;
+       margin-bottom: 4%;
+       border: 2px dotted white
+   }
+
+   button:hover {
+       background: #304a5b;
+       color: white;
+   }
+
+   hr {
+       margin-bottom: 50px;
+   }
+
+   .label {
+       width: 20%;
+       font-size: smaller;
+       margin-left: 40%;
+       color: white;
+   }
+
+   h2 {
+       font-size: 2em;
+       width: 20%;
+       color: white;
+       margin-left: 40%;
+       text-align: center;
+   }
+
+
+   .slider {
+       background: #304a5b;
+       border-radius: 20px;
+   }
+
+   .slider::-webkit-slider-thumb {
+       -webkit-appearance: none;
+       /* Override default look */
+       appearance: none;
+       width: 25px;
+       /* Set a specific slider handle width */
+       height: 25px;
+       /* Slider handle height */
+       background: #04AA6D;
+       /* Green background */
+       cursor: pointer;
+       /* Cursor on hover */
+   }
+
+   .hover::-moz-range-thumb {
+       background: white;
+   }
+
+   .slider::-moz-range-thumb {
+       width: 25px;
+       /* Set a specific slider handle width */
+       height: 25px;
+       /* Slider handle height */
+       background: #04AA6D;
+       /* Green background */
+       cursor: pointer;
+       /* Cursor on hover */
+   }
+
+   h2,
+   p {
+       font-family: 'Karmatic-Arcade', sans-serif;
+   }
+
+   
+   #reticle {
+       width: 50px;
+       height: 50px;
+       margin: 25% calc(50% - 25px);
+       border-radius: 50%;
+       background: conic-gradient(transparent 0deg 60deg,
+               white 60deg 180deg, transparent 180deg 240deg, white 240deg 360deg);
+       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 0);
+       mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+       pointer-events: none;
+   }
+
+   #minimap {
+       width: 150px;
+       height: 150px;
+       position: absolute;
+       top: 5%;
+       right: 5%;
+       border-radius: 50%;
+       background: url("minimap.jpg") -15px ;
+       border: 1px solid white;
+   }
