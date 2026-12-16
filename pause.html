@@ -1,26 +1,47 @@
- <!DOCTYPE html>
- <html lang="en">
- <head>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="./style.css">
- 
+
 </head>
- <body>
-     <h2>Paused</h2>
+
+<body>
+    <h2>Paused</h2>
     <hr>
-    <button onclick="window.location.href='index.html'">
+    <button onclick="window.location.href='index.html';">
         <p>Continue</p>
     </button>
 
-    <button  onclick="window.location.href='settings.html'">
+    <button onclick="window.location.href='settings.html'">
         <p>Settings</p>
     </button>
 
     <button>
         <p>Quit</p>
     </button>
- </body>
- </html>
- 
+</body>
+
+<script>
+    const click_sound = new Audio('kenney_interface-sounds/Audio/click_001.ogg');
+    const confirm_sound = new Audio('kenney_interface-sounds/Audio/confirmation_001.ogg');
+
+    let buttons = document.getElementsByTagName('button');
+    for (button of buttons) {
+        button.addEventListener('mouseenter', () => {
+            click_sound.play().catch(error => {
+                console.log('Playback blocked until user interacts with the page:', error);
+            });
+        });
+        button.addEventListener('mousedown', () => {
+            confirm_sound.play().catch(error => {
+                console.log('Playback blocked until user interacts with the page:', error);
+            });
+        });
+    };
+</script>
+
+</html>
